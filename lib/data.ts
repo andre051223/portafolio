@@ -283,7 +283,7 @@ const es: SiteContent = {
     current: {
       label: "Trabajo actual",
       role: "Appointment Setter & Social Media Manager",
-      company: "Luisa Burgos",
+      company: "Luisa Burgos | Marca Personal",
       dates: "Sep 2026 – Actualidad",
       location: "En remoto",
       sections: [
@@ -295,7 +295,7 @@ const es: SiteContent = {
           ],
         },
         {
-          title: "Logros del último cuatrimestre de 2026 (septiembre a diciembre)",
+          title: "Logros obtenidos en 2026",
           bullets: [
             "La comunidad de Luisa Burgos creció un **58%**, pasando de **44.900 a 71.000 seguidores** entre las cuatro redes (TikTok, LinkedIn, Facebook e Instagram).",
             "Reconstruí la página de LinkedIn de Luisa Burgos optimizando cada sección de su perfil e incrementando la frecuencia de publicaciones al pasar de 2 a 6 semanales, lo que llevó la cuenta de **53 a 1.000 seguidores** y representa un incremento del **600%** en impresiones a sus publicaciones.",
@@ -323,6 +323,21 @@ const es: SiteContent = {
               label: "Ver canal de YouTube",
               url: "https://www.youtube.com/@taniapinedalopetegui",
             },
+          },
+        ],
+      },
+      {
+        title: "Ventas",
+        items: [
+          {
+            company: "Platzi",
+            role: "Sales Specialist | Temporal",
+            dates: "Nov 2024 – Ene 2025",
+            bullets: [
+              "Brindé asesoría personalizada a potenciales clientes durante las campañas de Black Friday y Temporada Navideña, resolviendo dudas técnicas sobre la plataforma y cerrando procesos de suscripción.",
+              "Desarrollé habilidades de negociación y comunicación asertiva para conectar las necesidades de aprendizaje de los usuarios con la oferta educativa de Platzi.",
+              "Contribuí activamente al cumplimiento de las metas comerciales de la temporada mediante una gestión eficiente de leads y links de pago.",
+            ],
           },
         ],
       },
@@ -566,7 +581,7 @@ const en: SiteContent = {
     current: {
       label: "Current role",
       role: "Appointment Setter & Social Media Manager",
-      company: "Luisa Burgos",
+      company: "Luisa Burgos | Personal Brand",
       dates: "Sep 2026 – Present",
       location: "Remote",
       sections: [
@@ -578,7 +593,7 @@ const en: SiteContent = {
           ],
         },
         {
-          title: "Achievements in the last four months of 2026 (September to December)",
+          title: "Achievements in 2026",
           bullets: [
             "Luisa Burgos' community grew by **58%**, from **44,900 to 71,000 followers** across the four networks (TikTok, LinkedIn, Facebook, and Instagram).",
             "I rebuilt Luisa Burgos' LinkedIn page, optimizing every section of her profile and raising the posting frequency from 2 to 6 posts per week, which took the account from **53 to 1,000 followers** and represents a **600%** increase in post impressions.",
@@ -606,6 +621,21 @@ const en: SiteContent = {
               label: "Watch YouTube channel",
               url: "https://www.youtube.com/@taniapinedalopetegui",
             },
+          },
+        ],
+      },
+      {
+        title: "Sales",
+        items: [
+          {
+            company: "Platzi",
+            role: "Sales Specialist | Temporary",
+            dates: "Nov 2024 – Jan 2025",
+            bullets: [
+              "Provided personalized advice to potential customers during the Black Friday and holiday season campaigns, resolving technical questions about the platform and closing subscriptions.",
+              "Developed negotiation and assertive communication skills to connect users' learning needs with Platzi's educational offering.",
+              "Actively contributed to meeting the season's sales targets through efficient management of leads and payment links.",
+            ],
           },
         ],
       },

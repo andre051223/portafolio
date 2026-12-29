@@ -7,15 +7,15 @@ import Recommendations from "@/components/Recommendations";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
-export default function Home() {
+export default function SitePage() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
         <Skills />
-        <Projects />
         <Experience />
+        <Projects />
         <Recommendations />
         <Contact />
       </main>

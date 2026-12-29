@@ -20,13 +20,14 @@ Portafolio web profesional de una sola página, **bilingüe (español / inglés)
 
 ## Características
 
-- 🌐 **Bilingüe (es / en)** — cambio de idioma en caliente mediante un Context de React; la preferencia se persiste en `localStorage` y actualiza el atributo `lang` del documento.
+- 🌐 **Bilingüe (es / en)** — cambio de idioma en caliente con una dirección propia para cada versión (`/` y `/en`), para compartir la que corresponda; la preferencia se guarda en `localStorage`.
 - 🎯 **Contenido centralizado** — textos, proyectos, experiencia y recomendaciones viven en `lib/data.ts`. No hay que tocar componentes para actualizar el sitio.
 - ✨ **Animaciones accesibles** — Framer Motion con variantes reutilizables que respetan `prefers-reduced-motion`.
 - 📱 **Diseño responsive** mobile-first en todas las secciones.
 - 📄 **CV descargable** en ambos idiomas (`cv-es.pdf` / `cv-en.pdf`).
-- 📬 **Formulario de contacto** funcional vía Formspree (sin backend propio).
-- 🔍 **SEO y Open Graph** configurados en `app/layout.tsx`.
+- 📬 **Contacto directo** por LinkedIn, GitHub y email.
+- 🔍 **SEO y vista previa en redes** por idioma, en `lib/metadata.ts` y `lib/data.ts` (`seo`).
+- 📸 **Capturas de proyectos automáticas** — una acción de GitHub las actualiza cada día.
 
 ## Tecnologías
 
@@ -61,23 +62,29 @@ La aplicación quedará disponible en [http://localhost:3000](http://localhost:3
 | `npm run build` | Genera el build de producción            |
 | `npm run start` | Sirve el build de producción             |
 | `npm run lint`  | Ejecuta ESLint (next/core-web-vitals)    |
+| `npm run capturas` | Actualiza las capturas de los proyectos |
+| `npm run imagenes-sociales` | Regenera la miniatura para redes y los íconos |
 
 ## Estructura del proyecto
 
 ```
 app/
-  layout.tsx           Metadatos SEO/OG, fuentes, LanguageProvider y MotionConfig
-  page.tsx             Ensambla todas las secciones en orden
+  (es)/                Versión en español (/)
+  (en)/en/             Versión en inglés (/en)
+  icon.png             Ícono del sitio (isologo DL.)
   globals.css          Estilos base y reglas de prefers-reduced-motion
 components/
+  RootDocument.tsx     HTML base, fuentes, LanguageProvider y MotionConfig
+  SitePage.tsx         Ensambla todas las secciones en orden
+  CurrentJobCard.tsx   Tarjeta destacada del empleo actual
   Navbar.tsx           Navbar fija, menú móvil, backdrop-blur y LanguageSwitch
   LanguageSwitch.tsx   Botón de cambio de idioma (es / en)
-  Hero.tsx             Perfil: foto, nombre, educación y estado "Disponible"
+  Hero.tsx             Perfil: foto, nombre, rol, trabajo actual y formación
   Skills.tsx           Grid de tecnologías agrupadas por categoría
   Projects.tsx         Tarjetas de proyectos (con soporte para confidenciales)
   Experience.tsx       Timeline vertical agrupado por categoría
   Recommendations.tsx  Testimonios / recomendaciones profesionales
-  Contact.tsx          Formulario (Formspree) y enlaces sociales
+  Contact.tsx          Enlaces de contacto (LinkedIn, GitHub, email)
   Footer.tsx           Pie de página
   Section.tsx          Wrapper de animación reutilizable + SectionTitle
   icons.tsx            Íconos SVG inline
@@ -85,6 +92,10 @@ lib/
   data.ts              Contenido editable en es / en + tipos (single source of truth)
   i18n.tsx             LanguageProvider, hook useLanguage y persistencia
   animations.ts        Variantes de Framer Motion
+  metadata.ts          Metadatos SEO y Open Graph por idioma
+scripts/
+  capture-projects.mjs        Capturas de los proyectos
+  generate-social-images.mjs  Miniatura para redes e íconos
 public/
   profile.png          Foto de perfil (se recorta en círculo)
   cv-es.pdf            CV en español
@@ -96,7 +107,7 @@ public/
 
 **Internacionalización.** `lib/data.ts` exporta `content: Record<Lang, SiteContent>` con dos objetos completos (`es` y `en`) tipados por la interfaz `SiteContent`. `lib/i18n.tsx` expone un `LanguageProvider` que:
 
-1. Inicializa el idioma en `"es"` y lo restaura desde `localStorage` al montar.
+1. Toma el idioma inicial de la dirección (`/` o `/en`). En `/`, si el visitante ya había elegido inglés, cambia a `/en`.
 2. Mantiene sincronizado `document.documentElement.lang`.
 3. Persiste el idioma solo cuando el usuario lo cambia (para no sobrescribir el valor guardado con el inicial).
 
@@ -115,13 +126,10 @@ Todo el contenido editable está en **`lib/data.ts`**. Busca además los comenta
    - `projects[].demoUrl`: enlaces reales de cada proyecto (usa `confidential: true` para ocultar el enlace y mostrar la etiqueta de confidencial).
 2. **Imágenes en `public/`**
    - `public/profile.png`: foto de perfil cuadrada.
-   - `public/projects/*.png`: capturas de los proyectos (referenciadas en `projects[].image`).
-3. **`components/Contact.tsx`**
-   - `FORMSPREE_ENDPOINT`: crea un formulario gratuito en [formspree.io](https://formspree.io) y pega tu endpoint (`https://formspree.io/f/xxxx`).
-4. **`app/layout.tsx`**
-   - `SITE_URL`: tu dominio final en Vercel (se usa para SEO y Open Graph).
-5. **`public/cv-es.pdf` y `public/cv-en.pdf`**: reemplaza por tus CV reales (conserva los nombres).
-6. **`public/og-image.png`** *(opcional)*: imagen de 1200×630 para las previews en redes sociales.
+   - `public/projects/*.png`: se generan solas. Para agregar un proyecto basta con indicar `demoUrl` e `image` en `lib/data.ts`. Para actualizarlas en el momento: GitHub → **Actions** → *Actualizar capturas de proyectos* → **Run workflow**, o `npm run capturas` en local (requiere Google Chrome).
+3. **Dominio**: se toma solo de Vercel (`VERCEL_PROJECT_PRODUCTION_URL`); no hay que cambiar código.
+4. **`public/cv-es.pdf` y `public/cv-en.pdf`**: reemplaza por tus CV reales (conserva los nombres).
+5. **`public/og.png`**: miniatura de 1200×630 para redes. Si cambian la foto, el nombre o el rol, ejecuta `npm run imagenes-sociales`.
 
 ## Sistema de diseño
 
@@ -150,7 +158,6 @@ Paleta y fuentes definidas en `tailwind.config.ts`.
 ## Accesibilidad y rendimiento
 
 - Todas las animaciones respetan `prefers-reduced-motion` mediante `<MotionConfig reducedMotion="user">` y reglas en `globals.css`.
-- Estados del formulario anunciados con `role="status"` y `role="alert"`.
 - Diseño mobile-first y responsive en todas las secciones.
 - Fuentes self-hosted con `next/font` (sin peticiones a terceros y con `display: swap`).
 - Íconos de tecnologías servidos desde [Simple Icons](https://simpleicons.org).

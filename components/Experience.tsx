@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Section, { SectionTitle } from "./Section";
 import { useLanguage } from "@/lib/i18n";
 import { staggerContainer, staggerItem } from "@/lib/animations";
+import CurrentJobCard from "./CurrentJobCard";
 import { DocumentIcon, YoutubeIcon } from "./icons";
 
 export default function Experience() {
@@ -13,7 +14,9 @@ export default function Experience() {
     <Section id="experiencia">
       <SectionTitle>{t.experience.title}</SectionTitle>
 
-      <div className="space-y-16">
+      <CurrentJobCard job={t.experience.current} />
+
+      <div className="mt-16 space-y-16">
         {t.experience.categories.map((category) => (
           <motion.div
             key={category.title}

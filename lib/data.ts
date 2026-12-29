@@ -5,6 +5,9 @@
 
 export type Lang = "es" | "en";
 
+// ---- Dirección de cada idioma ----
+export const languagePath: Record<Lang, string> = { es: "/", en: "/en" };
+
 // ---- Enlaces sociales / contacto (independientes del idioma) ----
 export const social = {
   linkedin: "https://www.linkedin.com/in/diego-andr%C3%A9s-lopez/",
@@ -17,6 +20,23 @@ export const profile = {
   name: "Diego López",
   photo: "/profile.png",
 };
+
+// ---- Perfiles de la marca Luisa Burgos (independientes del idioma) ----
+export type SocialNetwork = "tiktok" | "linkedin" | "facebook" | "instagram";
+export const luisaBurgosProfiles: {
+  network: SocialNetwork;
+  label: string;
+  url: string;
+}[] = [
+  { network: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@luisaburgosll" },
+  { network: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/luisa-burgos/" },
+  {
+    network: "facebook",
+    label: "Facebook",
+    url: "https://www.facebook.com/people/Luisa-Burgos/61577839785434/",
+  },
+  { network: "instagram", label: "Instagram", url: "https://www.instagram.com/luisaburgosll/" },
+];
 
 // ---- Tipos ----
 export interface Skill {
@@ -33,7 +53,9 @@ export interface Project {
   description: string;
   stack: string[];
   demoUrl?: string;
-  image?: string; // ruta de la foto del proyecto (en /public)
+  // Ruta de la captura en /public. Se genera sola a partir de demoUrl
+  // (npm run capturas o la acción "Actualizar capturas de proyectos" de GitHub).
+  image?: string;
   confidential?: boolean; // muestra etiqueta "Proyecto confidencial" y oculta links
 }
 
@@ -50,6 +72,17 @@ export interface ExperienceCategory {
   items: ExperienceItem[];
 }
 
+/** Empleo actual: se muestra en una tarjeta destacada. Las cifras entre ** van en negrita. */
+export interface CurrentJob {
+  label: string;
+  role: string;
+  company: string;
+  dates: string;
+  location: string;
+  sections: { title: string; bullets: string[] }[];
+  profilesLabel: string;
+}
+
 export interface Recommendation {
   // Un arreglo agrupa varias recomendaciones del mismo autor en una sola tarjeta
   quote: string | string[];
@@ -62,6 +95,7 @@ export interface RecommendationGroup {
 }
 
 export interface SiteContent {
+  seo: { title: string; description: string; keywords: string[]; ogAlt: string };
   nav: {
     links: { label: string; href: string }[];
     downloadCv: string;
@@ -70,9 +104,17 @@ export interface SiteContent {
     closeMenu: string;
   };
   hero: {
-    education: { title: string; institution: string }[];
-    currentJob: { label: string; badge: string; role: string; company: string };
-    ctaProjects: string;
+    role: string;
+    summary: string;
+    education: {
+      kind: "courses" | "degree"; // define el color y el ícono de la tarjeta
+      label: string;
+      institution: string;
+      detail: string;
+      logo: string;
+    }[];
+    currentJob: { label: string; badge: string; company: string };
+    ctaExperience: string;
     ctaContact: string;
   };
   skills: {
@@ -82,12 +124,14 @@ export interface SiteContent {
   };
   projects: {
     title: string;
+    subtitle: string;
     confidentialLabel: string;
     linkLabel: string;
     items: Project[];
   };
   experience: {
     title: string;
+    current: CurrentJob;
     categories: ExperienceCategory[];
   };
   recommendations: {
@@ -97,17 +141,6 @@ export interface SiteContent {
   contact: {
     title: string;
     subtitle: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    messageLabel: string;
-    messagePlaceholder: string;
-    submit: string;
-    submitting: string;
-    success: string;
-    error: string; // usa {email} como marcador
-    socialIntro: string;
   };
   footer: {
     madeWith: string;
@@ -118,11 +151,27 @@ export interface SiteContent {
 // Contenido en ESPAÑOL
 // ============================================================
 const es: SiteContent = {
+  seo: {
+    title: "Diego López | Appointment Setter & Social Media Manager",
+    description:
+      "Appointment Setter y Social Media Manager de la marca Luisa Burgos: contenido para redes sociales, prospección de clientes y marketing digital con Inteligencia Artificial.",
+    keywords: [
+      "Diego López",
+      "Appointment Setter",
+      "Social Media Manager",
+      "Marketing Digital",
+      "Inteligencia Artificial",
+      "Prospección de clientes",
+      "Luisa Burgos",
+      "Colombia",
+    ],
+    ogAlt: "Diego López, Appointment Setter & Social Media Manager",
+  },
   nav: {
     links: [
-      { label: "Stack", href: "#stack" },
-      { label: "Proyectos", href: "#proyectos" },
+      { label: "Habilidades", href: "#stack" },
       { label: "Experiencia", href: "#experiencia" },
+      { label: "Proyectos", href: "#proyectos" },
       { label: "Recomendaciones", href: "#recomendaciones" },
       { label: "Contacto", href: "#contacto" },
     ],
@@ -132,33 +181,45 @@ const es: SiteContent = {
     closeMenu: "Cerrar menú",
   },
   hero: {
+    role: "Appointment Setter & Social Media Manager",
+    summary:
+      "Planifico contenido para TikTok, LinkedIn, Facebook e Instagram e identifico clientes potenciales entre las personas que interactúan con él.",
     education: [
       {
-        title: "Escuela de Marketing Digital",
+        kind: "courses",
+        label: "Formación continua",
         institution: "Platzi",
+        detail: "Marketing Digital e Inteligencia Artificial",
+        logo: "/logos/platzi.svg",
       },
       {
-        title: "Escuela de Inteligencia Artificial",
-        institution: "Platzi",
-      },
-      {
-        title: "9° semestre de Ingeniería de Sistemas",
+        kind: "degree",
+        label: "Pregrado",
         institution: "Fundación Universitaria del Área Andina",
+        detail: "9° semestre de Ingeniería de Sistemas",
+        logo: "/logos/areandina.webp",
       },
     ],
     currentJob: {
       label: "Trabajo actual",
       badge: "Freelancer",
-      role: "Appointment Setter & Social Media Manager",
       company: "Luisa Burgos",
     },
-    ctaProjects: "Ver proyectos",
+    ctaExperience: "Ver experiencia",
     ctaContact: "Contactarme",
   },
   skills: {
-    title: "Habilidades / Stack",
-    subtitle: "Tecnologías y herramientas con las que trabajo a diario.",
+    title: "Habilidades",
+    subtitle: "Herramientas con las que trabajo en marketing, automatización y desarrollo web.",
     categories: [
+      {
+        title: "Setting & Redes Sociales",
+        skills: [
+          { name: "Metricool", slug: "metricool" },
+          { name: "Manychat", slug: "manychat" },
+          { name: "Claude Duet", slug: "claude" },
+        ],
+      },
       {
         title: "Inteligencia Artificial",
         skills: [
@@ -167,14 +228,6 @@ const es: SiteContent = {
           { name: "Prompt Engineering", slug: null },
           { name: "Make", slug: "make" },
           { name: "n8n", slug: "n8n" },
-          { name: "Manychat", slug: "manychat" },
-        ],
-      },
-      {
-        title: "Creación de Contenido",
-        skills: [
-          { name: "Metricool", slug: "metricool" },
-          { name: "Adobe Premiere Pro", slug: "premierepro" },
         ],
       },
       {
@@ -195,6 +248,7 @@ const es: SiteContent = {
   },
   projects: {
     title: "Proyectos",
+    subtitle: "Sitios y plataformas que he desarrollado y que complementan mi perfil de marketing.",
     confidentialLabel: "Confidencial",
     linkLabel: "Enlace",
     items: [
@@ -226,19 +280,36 @@ const es: SiteContent = {
   },
   experience: {
     title: "Experiencia Laboral",
+    current: {
+      label: "Trabajo actual",
+      role: "Appointment Setter & Social Media Manager",
+      company: "Luisa Burgos",
+      dates: "Sep 2026 – Actualidad",
+      location: "En remoto",
+      sections: [
+        {
+          title: "Responsabilidades",
+          bullets: [
+            "Planifico la publicación de contenido de las cuatro redes de Luisa Burgos (TikTok, LinkedIn, Facebook e Instagram) y adapto cada pieza al lenguaje de cada plataforma, abarcando reels, videos verticales, infografías y carruseles.",
+            "Implemento estrategias de Setteo (Setting) que permiten identificar clientes potenciales entre las personas que interactúan con el contenido de Luisa a través de LinkedIn, Facebook, Instagram y TikTok. Posteriormente, identifico qué necesita cada prospecto y lo oriento hacia la opción que mejor se ajusta a su caso.",
+          ],
+        },
+        {
+          title: "Logros del último cuatrimestre de 2026 (septiembre a diciembre)",
+          bullets: [
+            "La comunidad de Luisa Burgos creció un **58%**, pasando de **44.900 a 71.000 seguidores** entre las cuatro redes (TikTok, LinkedIn, Facebook e Instagram).",
+            "Reconstruí la página de LinkedIn de Luisa Burgos optimizando cada sección de su perfil e incrementando la frecuencia de publicaciones al pasar de 2 a 6 semanales, lo que llevó la cuenta de **53 a 1.000 seguidores** y representa un incremento del **600%** en impresiones a sus publicaciones.",
+            "Reactivé el perfil de Facebook al cuadruplicar la frecuencia de publicaciones semanales, lo que llevó la página de **285 a 8.600 seguidores** y multiplicó **por nueve** las visualizaciones por publicación.",
+            "Reactivé el perfil de TikTok mediante la implementación de un esquema de publicación diario, lo que llevó la cuenta de **3.900 a 5.600 seguidores** y representa un crecimiento del **44%**.",
+          ],
+        },
+      ],
+      profilesLabel: "Conoce el contenido que planifico en cada red de Luisa Burgos:",
+    },
     categories: [
       {
         title: "Marketing Digital & Inteligencia Artificial",
         items: [
-          {
-            company: "Luisa Burgos",
-            role: "Appointment Setter & Social Media Manager",
-            dates: "Sep 2026 – Actualidad",
-            bullets: [
-              "Manejo de las redes sociales de la fundadora (Luisa Burgos) enfocándome en prospección de clientes potenciales y planificación de posts desde Metricool.",
-              "Implementación de flujos de automatización desde Manychat.",
-            ],
-          },
           {
             company: "Amaevolucionar",
             role: "AI Automation Specialist | Proyecto Freelance",
@@ -343,7 +414,7 @@ const es: SiteContent = {
             quote:
               "Tuve el privilegio de trabajar con Diego durante su tiempo como Asociado en Platzi, de noviembre de 2023 a noviembre de 2024. A lo largo del año, Diego demostró no solo un desempeño excepcional como Asociado de Control de Calidad, sino también un notable crecimiento personal y profesional.\n\nDiego revisó más de 100 cursos con meticulosidad, brindando constantemente comentarios valiosos que mejoraron la calidad de nuestro contenido. Lo que realmente destacó fue su capacidad de adaptación y mejora, afrontando desafíos y perfeccionando continuamente sus habilidades. Su atención al detalle, actitud proactiva y apertura a la retroalimentación lo convirtieron en un miembro invaluable de nuestro equipo.\n\nDurante este año, el crecimiento de Diego se hizo evidente en su creciente confianza, eficiencia y profundidad de análisis. No me cabe duda de que su dedicación y experiencia en constante evolución lo convertirán en un gran aporte para cualquier organización.",
             author: "Sura Cedeño",
-            role: "Associate Coordinator · Platzi",
+            role: "Ex-Associate Coordinator · Platzi",
           },
         ],
       },
@@ -353,18 +424,6 @@ const es: SiteContent = {
     title: "Trabajemos juntos",
     subtitle:
       "Estoy disponible para proyectos freelance y oportunidades de empleo remoto. Escríbeme.",
-    nameLabel: "Nombre",
-    namePlaceholder: "Tu nombre",
-    emailLabel: "Email",
-    emailPlaceholder: "tu@email.com",
-    messageLabel: "Mensaje",
-    messagePlaceholder: "Cuéntame sobre tu proyecto…",
-    submit: "Enviar mensaje",
-    submitting: "Enviando…",
-    success: "¡Mensaje enviado! Te responderé pronto.",
-    error:
-      "Hubo un error al enviar. Inténtalo de nuevo o escríbeme directamente a {email}.",
-    socialIntro: "También puedes encontrarme en estos canales:",
   },
   footer: {
     madeWith: "Hecho con Next.js & Tailwind CSS.",
@@ -375,11 +434,27 @@ const es: SiteContent = {
 // Contenido en INGLÉS (traducción contextual, no literal)
 // ============================================================
 const en: SiteContent = {
+  seo: {
+    title: "Diego López | Appointment Setter & Social Media Manager",
+    description:
+      "Appointment Setter and Social Media Manager for the Luisa Burgos brand: social media content, client prospecting, and digital marketing with Artificial Intelligence.",
+    keywords: [
+      "Diego López",
+      "Appointment Setter",
+      "Social Media Manager",
+      "Digital Marketing",
+      "Artificial Intelligence",
+      "Client prospecting",
+      "Luisa Burgos",
+      "Colombia",
+    ],
+    ogAlt: "Diego López, Appointment Setter & Social Media Manager",
+  },
   nav: {
     links: [
-      { label: "Stack", href: "#stack" },
-      { label: "Projects", href: "#proyectos" },
+      { label: "Skills", href: "#stack" },
       { label: "Experience", href: "#experiencia" },
+      { label: "Projects", href: "#proyectos" },
       { label: "Recommendations", href: "#recomendaciones" },
       { label: "Contact", href: "#contacto" },
     ],
@@ -389,33 +464,45 @@ const en: SiteContent = {
     closeMenu: "Close menu",
   },
   hero: {
+    role: "Appointment Setter & Social Media Manager",
+    summary:
+      "I plan content for TikTok, LinkedIn, Facebook, and Instagram, and identify potential clients among the people who engage with it.",
     education: [
       {
-        title: "Digital Marketing School",
+        kind: "courses",
+        label: "Continuing education",
         institution: "Platzi",
+        detail: "Digital Marketing and Artificial Intelligence",
+        logo: "/logos/platzi.svg",
       },
       {
-        title: "Artificial Intelligence School",
-        institution: "Platzi",
-      },
-      {
-        title: "Systems Engineering student, 9th semester",
+        kind: "degree",
+        label: "Undergraduate degree",
         institution: "Fundación Universitaria del Área Andina",
+        detail: "Systems Engineering, 9th semester",
+        logo: "/logos/areandina.webp",
       },
     ],
     currentJob: {
       label: "Current role",
       badge: "Freelancer",
-      role: "Appointment Setter & Social Media Manager",
       company: "Luisa Burgos",
     },
-    ctaProjects: "View projects",
+    ctaExperience: "View experience",
     ctaContact: "Get in touch",
   },
   skills: {
-    title: "Skills / Stack",
-    subtitle: "Technologies and tools I work with every day.",
+    title: "Skills",
+    subtitle: "Tools I use for marketing, automation, and web development.",
     categories: [
+      {
+        title: "Setting & Social Media",
+        skills: [
+          { name: "Metricool", slug: "metricool" },
+          { name: "Manychat", slug: "manychat" },
+          { name: "Claude Duet", slug: "claude" },
+        ],
+      },
       {
         title: "Artificial Intelligence",
         skills: [
@@ -424,14 +511,6 @@ const en: SiteContent = {
           { name: "Prompt Engineering", slug: null },
           { name: "Make", slug: "make" },
           { name: "n8n", slug: "n8n" },
-          { name: "Manychat", slug: "manychat" },
-        ],
-      },
-      {
-        title: "Content Creation",
-        skills: [
-          { name: "Metricool", slug: "metricool" },
-          { name: "Adobe Premiere Pro", slug: "premierepro" },
         ],
       },
       {
@@ -452,6 +531,7 @@ const en: SiteContent = {
   },
   projects: {
     title: "Projects",
+    subtitle: "Sites and platforms I've built that complement my marketing profile.",
     confidentialLabel: "Confidential",
     linkLabel: "Live site",
     items: [
@@ -483,20 +563,36 @@ const en: SiteContent = {
   },
   experience: {
     title: "Work Experience",
+    current: {
+      label: "Current role",
+      role: "Appointment Setter & Social Media Manager",
+      company: "Luisa Burgos",
+      dates: "Sep 2026 – Present",
+      location: "Remote",
+      sections: [
+        {
+          title: "Responsibilities",
+          bullets: [
+            "I plan content publishing across Luisa Burgos' four social networks (TikTok, LinkedIn, Facebook, and Instagram) and adapt each piece to the language of each platform, covering reels, vertical videos, infographics, and carousels.",
+            "I implement appointment setting strategies that identify potential clients among the people who engage with Luisa's content on LinkedIn, Facebook, Instagram, and TikTok. I then find out what each prospect needs and guide them toward the option that best fits their case.",
+          ],
+        },
+        {
+          title: "Achievements in the last four months of 2026 (September to December)",
+          bullets: [
+            "Luisa Burgos' community grew by **58%**, from **44,900 to 71,000 followers** across the four networks (TikTok, LinkedIn, Facebook, and Instagram).",
+            "I rebuilt Luisa Burgos' LinkedIn page, optimizing every section of her profile and raising the posting frequency from 2 to 6 posts per week, which took the account from **53 to 1,000 followers** and represents a **600%** increase in post impressions.",
+            "I reactivated the Facebook profile by quadrupling the number of weekly posts, which took the page from **285 to 8,600 followers** and multiplied views per post **by nine**.",
+            "I reactivated the TikTok profile with a daily posting schedule, which took the account from **3,900 to 5,600 followers**, a growth of **44%**.",
+          ],
+        },
+      ],
+      profilesLabel: "See the content I plan for each of Luisa Burgos' networks:",
+    },
     categories: [
       {
         title: "Digital Marketing & Artificial Intelligence",
         items: [
-          {
-            company: "Luisa Burgos",
-            role: "Appointment Setter & Social Media Manager",
-            dates: "Sep 2026 – Present",
-            bullets: [
-              "Manage the founder's (Luisa Burgos) social media, focusing on prospecting potential clients and scheduling posts with Metricool.",
-              
-              "Implement automation flows with Manychat.",
-            ],
-          },
           {
             company: "Amaevolucionar",
             role: "AI Automation Specialist | Freelance Project",
@@ -602,7 +698,7 @@ const en: SiteContent = {
             quote:
               "I had the privilege of working with Diego during his time as an Associate at Platzi, from November 2023 to November 2024. Throughout the year, Diego demonstrated not only outstanding performance as a Quality Control Associate, but also remarkable personal and professional growth.\n\nDiego meticulously reviewed more than 100 courses, consistently providing valuable feedback that improved the quality of our content. What truly stood out was his ability to adapt and improve, taking on challenges and continuously sharpening his skills. His attention to detail, proactive attitude, and openness to feedback made him an invaluable member of our team.\n\nOver the course of the year, Diego's growth was evident in his increasing confidence, efficiency, and depth of analysis. I have no doubt that his dedication and ever-evolving expertise will make him a great asset to any organization.",
             author: "Sura Cedeño",
-            role: "Associate Coordinator · Platzi",
+            role: "Former Associate Coordinator · Platzi",
           },
         ],
       },
@@ -612,17 +708,6 @@ const en: SiteContent = {
     title: "Let's work together",
     subtitle:
       "I'm available for freelance projects and remote job opportunities. Drop me a line.",
-    nameLabel: "Name",
-    namePlaceholder: "Your name",
-    emailLabel: "Email",
-    emailPlaceholder: "you@email.com",
-    messageLabel: "Message",
-    messagePlaceholder: "Tell me about your project…",
-    submit: "Send message",
-    submitting: "Sending…",
-    success: "Message sent! I'll get back to you soon.",
-    error: "Something went wrong. Please try again or email me directly at {email}.",
-    socialIntro: "You can also find me on these channels:",
   },
   footer: {
     madeWith: "Built with Next.js & Tailwind CSS.",

@@ -1,0 +1,46 @@
+# Mantiene al día las imágenes de la sección Proyectos.
+# Visita cada sitio, toma la captura y, si algo cambió, la guarda en el repositorio;
+# Vercel publica el portafolio de nuevo con ese commit.
+name: Actualizar capturas de proyectos
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # todos los días a las 6:00 a. m. de Colombia
+  workflow_dispatch: # botón "Run workflow" para actualizar en el momento
+  push:
+    branches: [main]
+    paths: ["lib/data.ts"] # al agregar o cambiar un proyecto
+
+permissions:
+  contents: write
+
+concurrency: capturas-proyectos
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run capturas
+      - name: Guardar capturas nuevas
+        # Si un sitio falla, igual se guardan las capturas de los demás
+        if: ${{ !cancelled() }}
+        run: |
+          git add public/projects
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          # Se firma con el autor del último commit: en el plan gratuito, Vercel
+          # solo despliega repositorios privados si el autor es dueño del proyecto.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "Actualización automática de capturas de proyectos"
+          git pull --rebase
+          git push

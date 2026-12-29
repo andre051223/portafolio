@@ -9,7 +9,6 @@ import {
   OpenAIIcon,
   ManychatIcon,
   MetricoolIcon,
-  PremiereProIcon,
   N8nIcon,
 } from "./icons";
 import { staggerContainer, staggerItem } from "@/lib/animations";
@@ -28,9 +27,6 @@ function SkillIcon({ skill }: { skill: Skill }) {
   }
   if (skill.slug === "metricool") {
     return <MetricoolIcon className="h-6 w-6 text-gray-text" />;
-  }
-  if (skill.slug === "premierepro") {
-    return <PremiereProIcon className="h-6 w-6 text-gray-text" />;
   }
   if (!skill.slug) {
     return <SparkleIcon className="h-6 w-6 text-gray-text" />;

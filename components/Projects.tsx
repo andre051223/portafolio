@@ -84,7 +84,7 @@ export default function Projects() {
 
   return (
     <Section id="proyectos">
-      <SectionTitle>{t.projects.title}</SectionTitle>
+      <SectionTitle subtitle={t.projects.subtitle}>{t.projects.title}</SectionTitle>
 
       <motion.div
         variants={staggerContainer(0.1)}

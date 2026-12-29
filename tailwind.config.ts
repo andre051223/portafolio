@@ -41,11 +41,6 @@ const config: Config = {
       animation: {
         "pulse-dot": "pulse-dot 1.8s ease-in-out infinite",
       },
-      backgroundImage: {
-        // Grid sutil para el fondo del Hero
-        "grid-subtle":
-          "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-      },
     },
   },
   plugins: [],

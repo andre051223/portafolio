@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { content, type Lang, type SiteContent } from "./data";
+import { content, languagePath, type Lang, type SiteContent } from "./data";
 
 interface LanguageContextValue {
   lang: Lang;
@@ -20,18 +20,34 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const STORAGE_KEY = "portfolio-lang";
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("es");
+/** Cambia la URL (/ o /en) sin recargar, conservando la sección actual. */
+function syncUrl(lang: Lang) {
+  const { search, hash } = window.location;
+  window.history.replaceState(null, "", `${languagePath[lang]}${search}${hash}`);
+}
 
-  // Restaura el idioma guardado (localStorage) al montar
+export function LanguageProvider({
+  initialLang,
+  children,
+}: {
+  initialLang: Lang;
+  children: ReactNode;
+}) {
+  const [lang, setLangState] = useState<Lang>(initialLang);
+
+  // En la dirección principal se respeta el inglés si el visitante ya lo eligió.
+  // En /en manda la URL: quien comparte ese enlace quiere mostrar la versión en inglés.
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "es" || saved === "en") setLangState(saved);
-  }, []);
+    if (initialLang === "es" && window.localStorage.getItem(STORAGE_KEY) === "en") {
+      setLangState("en");
+      syncUrl("en");
+    }
+  }, [initialLang]);
 
-  // Actualiza el atributo lang del documento
+  // Actualiza el idioma y el título del documento
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.title = content[lang].seo.title;
   }, [lang]);
 
   // Persiste solo cuando el usuario cambia el idioma; escribir en un efecto
@@ -39,6 +55,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLang = (next: Lang) => {
     setLangState(next);
     window.localStorage.setItem(STORAGE_KEY, next);
+    syncUrl(next);
   };
 
   return (

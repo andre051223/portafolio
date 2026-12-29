@@ -29,7 +29,9 @@ export default function Section({ id, children, className = "" }: SectionProps) 
       variants={staggerContainer(0.1, 0.05)}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      // Margen fijo y no un porcentaje: en móvil hay secciones tan altas que
+      // nunca llegarían a mostrar el 20% y quedarían invisibles.
+      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       className={`mx-auto w-full max-w-6xl px-6 py-10 md:py-14 ${className}`}
     >
       {children}

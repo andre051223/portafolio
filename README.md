@@ -2,7 +2,7 @@
 
 Portafolio web profesional de una sola página, **bilingüe (español / inglés)**, construido con Next.js 14 (App Router), TypeScript, Tailwind CSS y Framer Motion. Todo el contenido está centralizado y es editable desde un único archivo de datos.
 
-> 🔗 **Demo:** https://portafolio-diegolopez-beta.vercel.app
+> 🔗 **Demo:** https://diegolopez.vercel.app
 
 ## Tabla de contenidos
 

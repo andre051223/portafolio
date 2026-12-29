@@ -4,7 +4,7 @@ import { content, languagePath, profile, type Lang } from "./data";
 // En Vercel, esta variable trae el dominio de producción más corto del proyecto,
 // así que al cambiar el dominio no hay que tocar el código.
 const SITE_URL = `https://${
-  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "portafolio-diegolopez-beta.vercel.app"
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "diegolopez.vercel.app"
 }`;
 
 /** Metadatos SEO y de vista previa en redes para cada idioma. */
